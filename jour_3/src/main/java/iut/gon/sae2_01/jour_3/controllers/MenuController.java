@@ -101,9 +101,8 @@ public class MenuController {
             new FileChooser.ExtensionFilter("Fichiers JSON", "*.json")
         );
         
-        fileChooser.setInitialDirectory(new File("src/main/resources/app"));
         fileChooser.setInitialFileName(mainController.worldActuel.getName() + ".json"); 
-        File file = fileChooser.showOpenDialog((Stage) bouttonSaveWorld.getScene().getWindow());
+        File file = fileChooser.showSaveDialog((Stage) bouttonSaveWorld.getScene().getWindow());
         
         if (file != null) {
         	WorldIO.saveWorld(mainController.worldActuel,file);
@@ -116,7 +115,7 @@ public class MenuController {
 	 * @return true if a world is loading, false otherwise
 	 */
 	public void isLoadingWorld(boolean o) {
-		while (mainController.djikstraEnCours() || mainController.generationEnCours() || o) {
+		if(mainController.djikstraEnCours() || mainController.generationEnCours() || o) {
 			desactiverBouton();
 		}
 		activerBouton();

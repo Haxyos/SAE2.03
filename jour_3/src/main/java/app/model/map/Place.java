@@ -16,7 +16,7 @@ public class Place {
     private final SimpleBooleanProperty isStart;
     private final SimpleBooleanProperty isDefeat;
     private final World world;
-    private final SimpleObjectProperty<Monster> monster;
+    private SimpleObjectProperty<Monster> monster;
 
     public Place(int id, String name, Monster monster, World world) {
         this(id, name, monster, "", world, false, false, false);
@@ -125,4 +125,10 @@ public class Place {
     }
 
     public SimpleObjectProperty<Monster> monsterProperty() {return monster;}
+    
+    public void setMonster(Monster monster) {
+    	SimpleObjectProperty<Monster> localMonster = new SimpleObjectProperty<Monster>();
+    	localMonster.set(monster);
+    	this.monster = localMonster;
+    }
 }
