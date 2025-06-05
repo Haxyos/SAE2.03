@@ -33,13 +33,12 @@ public class MenuController {
         vueFenetre.setTitle("Liste des fichiers");
         vueFenetre.setScene(new Scene(vueRoot));
         vueFenetre.show();
-
+        
+        if (VueController.getSelectedFileLabel() != null) {
+        	
+        }
 		setIsLoadingWorld(false);
 	}
-	
-	private Stage getStage() {
-        return (Stage) bouttonSaveWorld.getScene().getWindow();
-    }
 
 	public void saveWorld(ActionEvent event) {
 		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
@@ -53,7 +52,7 @@ public class MenuController {
         
         fileChooser.setInitialDirectory(new File("src/main/resources/app"));
         fileChooser.setInitialFileName(droiteMenuController.getNameWorld() + ".json"); 
-        File file = fileChooser.showOpenDialog(getStage());
+        File file = fileChooser.showOpenDialog((Stage) bouttonSaveWorld.getScene().getWindow());
         
         if (file != null) {
         	worldIO.saveWorld(MainController.world,file);

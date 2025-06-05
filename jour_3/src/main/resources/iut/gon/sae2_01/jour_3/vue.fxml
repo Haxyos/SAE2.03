@@ -22,8 +22,8 @@
       <ListView prefHeight="316.0" prefWidth="600.0" />
       <ButtonBar prefHeight="67.0" prefWidth="600.0">
         <buttons>
-            <Button mnemonicParsing="false" text="annuler" translateX="-350.0" onAction="#onAnnuler" />
-          <Button mnemonicParsing="false" text="Valider" translateX="-100.0" onAction="#onValider" />
+            <Button fx:id="annuler" mnemonicParsing="false" text="annuler" translateX="-350.0" onAction="#onAnnuler" />
+          <Button fx:id="valider" mnemonicParsing="false" text="Valider" translateX="-100.0" onAction="#onValider" />
           <Label fx:id="selectedFileLabel" text="" wrapText="true" />
         </buttons>
       </ButtonBar>
