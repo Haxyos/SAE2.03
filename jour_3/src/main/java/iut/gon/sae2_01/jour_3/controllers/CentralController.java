@@ -51,6 +51,7 @@ public class CentralController implements Initializable{
 			path.label.setText(p.getLength()+"");
 			mapGraphicPath.put(p, path);
 			centre.getChildren().addAll(path, path.getText());
+			path.toBack();
 		}
 		
 	}

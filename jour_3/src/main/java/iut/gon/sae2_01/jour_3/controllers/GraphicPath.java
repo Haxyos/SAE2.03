@@ -29,7 +29,6 @@ public class GraphicPath extends Line{
 		
 		label.layoutXProperty().bind(this.startXProperty().add(this.endXProperty()).divide(2));
 		label.layoutYProperty().bind(this.startYProperty().add(this.endYProperty()).divide(2));
-		toBack();
 	}
 	
 	public Label getText() {
