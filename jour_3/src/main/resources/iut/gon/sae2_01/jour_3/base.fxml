@@ -7,7 +7,7 @@
       <fx:include source="center.fxml" fx:id="center"/>
    </center>
    <right>
-      <fx:include source="dijkstra.fxml" fx:id="dijkstra"/>
+      <fx:include source="rightPanel.fxml" fx:id="rightPanel"/>
    </right>
    <top>
       <fx:include source="menu.fxml" fx:id="menu"/>
