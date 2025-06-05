@@ -1,4 +1,4 @@
-package iut.gon.sae2_01.jour_3.sup_part;
+package iut.gon.sae2_01.jour_3.controllers;
 
 import java.io.File;
 import java.io.IOException;
@@ -8,7 +8,6 @@ import app.controller.Game;
 import app.model.entity.Player;
 import app.model.map.World;
 import app.model.parser.WorldIO;
-import iut.gon.sae2_01.jour_3.controllers.MainController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -23,6 +22,34 @@ public class MenuController {
 	
 	@FXML private Button bouttonLoadWorld;
 	@FXML private Button bouttonSaveWorld;
+	
+	/**
+	 * Initializes the controller after its root element has been completely processed.
+	 * This method sets the initial state of the loading flag to false and attaches event handlers
+	 * to the load and save buttons. When the load button is clicked, it triggers the loadWorld() method,
+	 * and when the save button is clicked, it triggers the saveWorld() method. Any IOException
+	 * thrown during these operations is caught and its stack trace is printed.
+	 */
+	@FXML
+	public void initialize() {
+	    loadWorld = false;
+
+	    bouttonLoadWorld.setOnAction(event -> {
+	        try {
+	            loadWorld();
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        }
+	    });
+
+	    bouttonSaveWorld.setOnAction(event -> {
+	        try {
+	            saveWorld();
+	        } catch (IOException e) {
+	            e.printStackTrace();
+	        }
+	    });
+	}
 	
 	/**
 	 * Loads a world by opening a new window displaying a list of files.
@@ -79,7 +106,7 @@ public class MenuController {
         File file = fileChooser.showOpenDialog((Stage) bouttonSaveWorld.getScene().getWindow());
         
         if (file != null) {
-        	WorldIO.saveWorld(MainController.getWorldActuel(),file);
+        	WorldIO.saveWorld(MainController.worldActuelProperty(),file);
         }
     }
 	

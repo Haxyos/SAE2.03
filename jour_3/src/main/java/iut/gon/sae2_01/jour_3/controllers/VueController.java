@@ -1,4 +1,4 @@
-package iut.gon.sae2_01.jour_3.sup_part;
+package iut.gon.sae2_01.jour_3.controllers;
 
 import java.io.File;
 
