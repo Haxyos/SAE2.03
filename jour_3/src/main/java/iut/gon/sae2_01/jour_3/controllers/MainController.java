@@ -7,16 +7,20 @@ import java.util.function.Supplier;
 
 import app.model.map.Place;
 import app.model.map.World;
+import app.view.event.DijkstraEventListener;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import app.ai.world.WorldAnalyzer;
+import iut.gon.sae2_01.jour_3.controllers.CentralController;
 
-public class Controller implements Initializable{
+public class MainController implements Initializable{
 
 	public Place placeSelec;
 	public World worldActuel;
 	public boolean generationEnCours;
 	public boolean djikstraEnCours;
+	public ObservableList<DijkstraEventListener> listEvent;
 	
 	@FXML
 	public CentralController centralController;

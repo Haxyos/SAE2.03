@@ -11,7 +11,7 @@ public class CentralController implements Initializable{
 
 	@FXML
 	public Pane centre;
-	private Controller controller;
+	private MainController controller;
 	
 	
 	@Override
@@ -20,7 +20,7 @@ public class CentralController implements Initializable{
 		
 	}
 	
-	public void setController(Controller controller) {
+	public void setController(MainController controller) {
 		this.controller = controller;
 	}
 	
