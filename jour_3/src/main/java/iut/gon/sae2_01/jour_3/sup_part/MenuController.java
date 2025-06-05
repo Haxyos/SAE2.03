@@ -6,6 +6,9 @@ import java.io.IOException;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -23,9 +26,16 @@ public class MenuController {
 		}
 		setIsLoadingWorld(true);
 		
+		FXMLLoader vueLoader = new FXMLLoader(getClass().getResource("vue.fxml"));
+        Parent vueRoot = vueLoader.load();
+
+        Stage vueFenetre = new Stage();
+        vueFenetre.setTitle("Liste des fichiers");
+        vueFenetre.setScene(new Scene(vueRoot));
+        vueFenetre.show();
+
 		setIsLoadingWorld(false);
-		}
-    }
+	}
 	
 	private Stage getStage() {
         return (Stage) bouttonSaveWorld.getScene().getWindow();
