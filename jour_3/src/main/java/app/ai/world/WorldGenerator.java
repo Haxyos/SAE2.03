@@ -22,7 +22,7 @@ public class WorldGenerator {
     private final double pathCoverage;
     private final boolean withAIGeneration;
 
-    private WorldGenerator(Builder builder) {
+    public WorldGenerator(Builder builder) {
         this.name = builder.name;
         this.nbPlace = builder.nbPlace;
         this.player = builder.player;
