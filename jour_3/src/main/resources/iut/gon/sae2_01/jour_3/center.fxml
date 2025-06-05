@@ -2,4 +2,4 @@
 
 <?import javafx.scene.layout.Pane?>
 
-<Pane prefHeight="200.0" prefWidth="200.0"/>
+<Pane fx:id="centre" prefHeight="200.0" prefWidth="200.0" fx:controller="iut.gon.sae2_01.jour_3.controllers.CentralController"/>
