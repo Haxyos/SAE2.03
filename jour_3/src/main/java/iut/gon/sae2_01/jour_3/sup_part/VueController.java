@@ -7,6 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
@@ -22,6 +23,15 @@ public class VueController {
 	@FXML
 	public void initialize() {
 		actualiserListeFichiers();
+		fileListView.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.SINGLE);
+		
+		fileListView.setCellFactory(list -> new ListCell<>() {
+	        @Override
+	        protected void updateItem(File file, boolean empty) {
+	            super.updateItem(file, empty);
+	            setText((empty || file == null) ? null : file.getName());
+	        }
+	    });
 	}
 
 	private void actualiserListeFichiers() {
@@ -39,10 +49,10 @@ public class VueController {
 	    File fichier = fileListView.getSelectionModel().getSelectedItem();
 	    if (fichier != null) {
 	    	String chemin = fichier.getAbsolutePath();
-	        selectedFileLabel.setText("Fichier sélectionné :\n" + chemin);
+	        selectedFileLabel.setText(chemin);
 	        System.out.println("Chemin du fichier validé : " + chemin);
 	    } else {
-	        selectedFileLabel.setText("Aucun fichier sélectionné.");
+	        selectedFileLabel.setText(null);
 	    }
 	    Stage stage = (Stage) valider.getScene().getWindow();
         stage.close();
@@ -50,6 +60,7 @@ public class VueController {
 	
 	@FXML
 	public void onAnnuler() {
+		selectedFileLabel.setText(null);
 		Stage stage = (Stage) annuler.getScene().getWindow();
         stage.close();
 	}

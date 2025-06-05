@@ -19,7 +19,7 @@
             <Font size="18.0" />
          </font>
       </Label>
-      <ListView prefHeight="316.0" prefWidth="600.0" />
+      <ListView fx:id="fileListView" prefHeight="316.0" prefWidth="600.0" />
       <ButtonBar prefHeight="67.0" prefWidth="600.0">
         <buttons>
             <Button fx:id="annuler" mnemonicParsing="false" text="annuler" translateX="-350.0" onAction="#onAnnuler" />

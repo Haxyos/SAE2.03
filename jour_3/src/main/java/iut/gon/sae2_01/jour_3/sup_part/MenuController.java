@@ -28,19 +28,23 @@ public class MenuController {
 		
 		FXMLLoader vueLoader = new FXMLLoader(getClass().getResource("vue.fxml"));
         Parent vueRoot = vueLoader.load();
+        VueController vueController = vueLoader.getController();
 
         Stage vueFenetre = new Stage();
         vueFenetre.setTitle("Liste des fichiers");
         vueFenetre.setScene(new Scene(vueRoot));
         vueFenetre.show();
         
-        if (VueController.getSelectedFileLabel() != null) {
-        	
+        String texte = vueController.getSelectedFileLabel().getText();
+        if (texte != null) {
+            World world = WorldIO.loadWorld(Main.class.getResourceAsStream(text));
+            Player player = new Player(100,100,20,20, 100);
+            Game game = new Game(world, player);
         }
 		setIsLoadingWorld(false);
 	}
 
-	public void saveWorld(ActionEvent event) {
+	public void saveWorld() {
 		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
 			return;
 		}
