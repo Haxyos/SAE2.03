@@ -27,7 +27,7 @@ public class GraphicPlace extends Circle{
 	private SimpleBooleanProperty isSelected = new SimpleBooleanProperty();
 	
 	public GraphicPlace(Place place) {
-		super(new Random().nextDouble(0,500), new Random().nextDouble(0,500), 30);
+		super(new Random().nextDouble(0,500), new Random().nextDouble(0,500), 15);
 		label = new Label();
 		label.setLayoutX(super.getCenterX());
 		label.setLayoutY(super.getCenterY());
@@ -44,7 +44,8 @@ public class GraphicPlace extends Circle{
 			if (event.getButton() == MouseButton.PRIMARY) {
 				centreX = event.getX();
 				centreY = event.getY();
-//				controller.getMainController().placeSelec = place;
+				controller.getMainController().placeSelec.set(place);
+				System.out.print(controller.getMainController().placeSelec);
 				isSelected.set(true);
 //				this.strokeWidthProperty().set(5);
 				this.strokeWidthProperty().bind(Bindings.when(isSelected).then(5.0).otherwise(1.0));

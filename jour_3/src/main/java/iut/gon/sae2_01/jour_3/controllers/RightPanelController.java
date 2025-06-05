@@ -26,9 +26,9 @@ import javafx.scene.control.ToggleButton;
 
 public class RightPanelController implements Initializable, DijkstraEventListener {
 
-	@FXML public TextArea id;
+	@FXML public TextField id;
 	@FXML public TextField namePlace;
-	@FXML public TextField descPlace;
+	@FXML public TextArea descPlace;
 	@FXML public ToggleButton start;
 	@FXML public ToggleButton end;
 	@FXML public ToggleButton defeat;
@@ -52,28 +52,42 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 
 	public void postInitialize() {
 		// Gestion affichage information de la Place
-		ObservableValue<? extends String> obsInt = new SimpleStringProperty(String.valueOf(controller.placeSelec.getId()));
+		ObservableValue<? extends String> obsInt = new SimpleStringProperty(String.valueOf(controller.placeSelec.get().getId()));
 		obsInt.addListener((obs, oldVal, newVal) -> {
 			id.setText(newVal);
 		});
+		
 		id.setEditable(false);
-		controller.placeSelec.nameProperty().addListener((obs, oldVal, newVal) -> {
+		
+		controller.placeSelec.addListener((obs, oldVal, newVal) -> {
+			System.out.print(true);
+			namePlace.setText(newVal.getName());
+			System.out.print(true);
+		});
+		
+		namePlace.textProperty().addListener((obs, oldVal, newVal) -> {
+			System.out.print(true);
+			namePlace.setText(newVal);
+			System.out.print(true);
+		});
+		controller.placeSelec.get().nameProperty().addListener((obs, oldVal, newVal) -> {
+			System.out.print(true);
 			namePlace.setText(newVal);
 		});
 		namePlace.setEditable(true);
 		namePlace.textProperty().addListener((obs, oldVal, newVal) -> {
-			controller.placeSelec.setName(newVal);
+			controller.placeSelec.get().setName(newVal);
 		});
-		controller.placeSelec.descriptionProperty().addListener((obs, oldVal, newVal) -> {
+		controller.placeSelec.get().descriptionProperty().addListener((obs, oldVal, newVal) -> {
 			descPlace.setText(newVal);
 		});
 		descPlace.setEditable(true);
 		descPlace.textProperty().addListener((obs, oldVal, newVal) -> {
-			controller.placeSelec.setDescription(newVal);
+			controller.placeSelec.get().setDescription(newVal);
 		});
 
 		// Gestion affichage information Monstre si présent dans la Place
-		controller.placeSelec.monsterProperty().addListener((obs, oldVal, newVal) -> {
+		controller.placeSelec.get().monsterProperty().addListener((obs, oldVal, newVal) -> {
 			if(newVal != null) {
 				haveMonster.setSelected(true);
 			}
@@ -95,7 +109,7 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 
 		haveMonster.selectedProperty().addListener((obs, oldVal, newVal) -> {
 			if(newVal != false) {
-				Monster monster = controller.placeSelec.getMonster();
+				Monster monster = controller.placeSelec.get().getMonster();
 				monsterName.setText(monster.getName().get());
 				monsterHP.setText(String.valueOf(monster.getCurrentHP()));
 				monsterArmor.setText(String.valueOf(monster.getArmor()));
@@ -112,7 +126,7 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 
 
 		// Gestion Enabled ou Disabled des ToggleButton en fonction de l'état de la Place
-		controller.placeSelec.isDefeatProperty().addListener((obs, oldVal, newVal) -> {
+		controller.placeSelec.get().isDefeatProperty().addListener((obs, oldVal, newVal) -> {
 			if(newVal == true) {
 				defeat.setSelected(true);
 			}
@@ -120,7 +134,7 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 				defeat.setSelected(false);
 			}
 		});
-		controller.placeSelec.isEndProperty().addListener((obs, oldVal, newVal) -> {
+		controller.placeSelec.get().isEndProperty().addListener((obs, oldVal, newVal) -> {
 			if(newVal == true) {
 				end.setSelected(true);
 			}
@@ -128,7 +142,7 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 				end.setSelected(false);
 			}
 		});
-		controller.placeSelec.isStartProperty().addListener((obs, oldVal, newVal) -> {
+		controller.placeSelec.get().isStartProperty().addListener((obs, oldVal, newVal) -> {
 			if(newVal == true) {
 				start.setSelected(true);
 			}

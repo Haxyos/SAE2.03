@@ -13,29 +13,23 @@ import javafx.scene.shape.Line;
 
 public class GraphicPath extends Line{
 	
-	private SimpleDoubleProperty startX = new SimpleDoubleProperty();
-	private SimpleDoubleProperty startY = new SimpleDoubleProperty();
-	private SimpleDoubleProperty endX = new SimpleDoubleProperty();
-	private SimpleDoubleProperty endY = new SimpleDoubleProperty();
 	
 	private Path path;
-	private Label label;
+	public Label label;
 	private SimpleObjectProperty<GraphicPathState> etat = new SimpleObjectProperty<GraphicPathState>();
 	private SimpleBooleanProperty isSelected = new SimpleBooleanProperty();
 	
-	public GraphicPath(GraphicPlace placeDebut, GraphicPlace placeFin) {
-		super();
-		startX.bind(placeDebut.centerXProperty());
-		startY.bind(placeDebut.centerYProperty());
-		endX.bind(placeFin.centerXProperty());
-		endY.bind(placeFin.centerYProperty());
+	public GraphicPath(double startX, double startY, double endX, double endY) {
+		super(startX, startY, endX, endY);
 		label = new Label();
-		label.setText("0");
+		
 		this.etat = new SimpleObjectProperty<GraphicPathState>(GraphicPathState.DEFAULT);
 		strokeProperty().bind(Bindings.createObjectBinding(()-> etat.get().getColor(), etat));
 		strokeWidthProperty().bind(Bindings.createObjectBinding(()-> etat.get().getNb(), etat));
+		
+		label.layoutXProperty().bind(this.startXProperty().add(this.endXProperty()).divide(2));
+		label.layoutYProperty().bind(this.startYProperty().add(this.endYProperty()).divide(2));
 		toBack();
-
 	}
 	
 	public Label getText() {

@@ -23,7 +23,6 @@ public class CentralController implements Initializable{
 	@FXML
 	public Pane centre;
 	
-	private World world;
 	private HashMap<Place, GraphicPlace> mapGraphicPlace;
 	private HashMap<Path, GraphicPath> mapGraphicPath;
 	private MainController controller;
@@ -31,32 +30,32 @@ public class CentralController implements Initializable{
 	private GraphicPath path;
 	
 
-	
-	
-	@Override
-	public void initialize(URL location, ResourceBundle resources) {
+	public void postInitialize() {
 		this.mapGraphicPlace = new HashMap<Place, GraphicPlace>();
 		this.mapGraphicPath = new HashMap<Path, GraphicPath>();
-		world = new World("test");
-		Place place1 = new Place(0, "place1", world);
-		Place place2 = new Place(1, "place1", world);
-		Place place3 = new Place(2, "place1", world);
-		world.addPlace(place1);
-		world.addPlace(place2);
-		world.addPlace(place3);
-		world.addPath(new Path(10, place1, place2));
-		for (int i = 0; i < world.getPlaces().size(); i++) {
-			this.place = new GraphicPlace(world.getPlaces().get(i));
-			this.mapGraphicPlace.put(world.getPlaces().get(i), this.place);
+		for (int i = 0; i < controller.worldActuel.getPlaces().size(); i++) {
+			this.place = new GraphicPlace(controller.worldActuel.getPlaces().get(i));
+			this.place.setCentralController(this);
+			this.mapGraphicPlace.put(controller.worldActuel.getPlaces().get(i), this.place);
 			centre.getChildren().addAll(place, place.getText());
 			
 			
 		}
-		for (Path p : world.getPaths()) {
-			this.path = new GraphicPath(mapGraphicPlace.get(p.getFirstPlace()), mapGraphicPlace.get(p.getSecondPlace()));
+		for (Path p : controller.worldActuel.getPaths()) {
+			
+			this.path = new GraphicPath(mapGraphicPlace.get(p.getFirstPlace()).getCenterX(), mapGraphicPlace.get(p.getFirstPlace()).getCenterY(), mapGraphicPlace.get(p.getSecondPlace()).getCenterX(), mapGraphicPlace.get(p.getSecondPlace()).getCenterY());
+			path.startXProperty().bind((mapGraphicPlace.get(p.getFirstPlace()).centerXProperty()));
+			path.startYProperty().bind((mapGraphicPlace.get(p.getFirstPlace()).centerYProperty()));
+			path.endXProperty().bind((mapGraphicPlace.get(p.getSecondPlace()).centerXProperty()));
+			path.endYProperty().bind((mapGraphicPlace.get(p.getSecondPlace()).centerYProperty()));
+			path.label.setText(p.getLength()+"");
 			mapGraphicPath.put(p, path);
 			centre.getChildren().addAll(path, path.getText());
 		}
+		
+	}
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
 		
 	}
 	

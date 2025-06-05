@@ -9,7 +9,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 
-<Pane fx:id="gestionMonde" fx:controller="iut.gon.sae2_01.jour_3.GestionMondeController" prefHeight="765.0" prefWidth="281.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" >
+<Pane fx:id="gestionMonde" fx:controller="iut.gon.sae2_01.jour_3.controllers.GestionMondeController" prefHeight="765.0" prefWidth="281.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" >
          <children>
       <Slider fx:id="sliderMonstre" layoutX="105.0" layoutY="234.0" prefHeight="15.0" prefWidth="121.0" />
             <Label alignment="CENTER" contentDisplay="CENTER" layoutX="60.0" layoutY="14.0" text="Génération d'un mon aléatoire" />

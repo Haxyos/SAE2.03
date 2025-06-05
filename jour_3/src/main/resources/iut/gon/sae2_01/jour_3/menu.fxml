@@ -3,9 +3,9 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.control.Button?>
 
-<Pane xmlns="http://javafx.com/javafx/21.0.2" xmlns:fx="http://javafx.com/fxml/1" prefHeight="35.0" prefWidth="1200.0" fx:controller="MenuController">
+<Pane xmlns="http://javafx.com/javafx/21.0.2" xmlns:fx="http://javafx.com/fxml/1" prefHeight="35.0" prefWidth="1200.0" fx:controller="iut.gon.sae2_01.jour_3.controllers.MenuController">
          <children>
-            <Button layoutX="14.0" layoutY="5.0" mnemonicParsing="false" text="Load a World" onAction="#loadWorld" />
-            <Button layoutX="114.0" layoutY="5.0" mnemonicParsing="false" text="Save a World" onAction="#saveWorld" />
+            <Button fx:id="bouttonLoadWorld" layoutX="14.0" layoutY="5.0" mnemonicParsing="false" text="Load a World" onAction="#loadWorld" />
+            <Button fx:id="bouttonSaveWorld" layoutX="114.0" layoutY="5.0" mnemonicParsing="false" text="Save a World" onAction="#saveWorld" />
          </children>
       </Pane>

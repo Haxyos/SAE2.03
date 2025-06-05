@@ -11,6 +11,7 @@ import app.model.map.World;
 import app.view.event.DijkstraEventListener;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -20,7 +21,7 @@ import app.ai.world.WorldAnalyzer;
 
 public class MainController implements Initializable{
 
-	public Place placeSelec;
+	public SimpleObjectProperty<Place> placeSelec;
 	public World worldActuel;
 	public boolean generationEnCours;
 	public boolean djikstraEnCours;
@@ -30,16 +31,24 @@ public class MainController implements Initializable{
 	public CentralController centralController;
 	@FXML
 	public RightPanelController rightPanelController;
+	@FXML
+	public MenuController menuController;
+	@FXML
+	public GestionMondeController gestionMondeController;
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		placeSelec = new Place(1, "Place 1", null, null, null, false, true, false);
+		worldActuel = new World("monde");
+		placeSelec = new SimpleObjectProperty<Place>();
+		placeSelec.set(new Place(0, null, null, null, null, false, false, false));
 		centralController.setController(this);
 		rightPanelController.setController(this);
 		rightPanelController.postInitialize();
+		menuController.setMainController(this);
+		gestionMondeController.setMainController(this);
 	}
 
-	public Place getPlaceSelec() {
+	public SimpleObjectProperty<Place> getPlaceSelec() {
 		return this.placeSelec;
 	}
 
@@ -53,6 +62,7 @@ public class MainController implements Initializable{
 
 	}
 
+	
 	public void launchDijkstra() {
 		// Vérification si une Place est sélectionné
 		if (placeSelec == null) {
@@ -60,7 +70,7 @@ public class MainController implements Initializable{
 		}
 		
 		WorldAnalyzer worldAnalyze = new WorldAnalyzer(worldActuel); 
-		CompletableFuture.supplyAsync(() -> worldAnalyze.dijkstraWithSteps(placeSelec)).thenAccept(res -> {
+		CompletableFuture.supplyAsync(() -> worldAnalyze.dijkstraWithSteps(placeSelec.get())).thenAccept(res -> {
 			Timeline timeline = new Timeline();
 			Duration duration = Duration.millis(250);
 

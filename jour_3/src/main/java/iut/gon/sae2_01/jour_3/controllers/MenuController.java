@@ -15,6 +15,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import java.io.*;
 
 public class MenuController {
 	
@@ -47,7 +48,7 @@ public class MenuController {
 	public void initialize() {
 	    bouttonLoadWorld.setOnAction(event -> {
 	        try {
-	            loadWorld();
+	            this.loadWorld();
 	        } catch (IOException e) {
 	            e.printStackTrace();
 	        }
@@ -72,22 +73,16 @@ public class MenuController {
 	 */
 	public void loadWorld() throws IOException {
 		isLoadingWorld(false);
-		
-		FXMLLoader vueLoader = new FXMLLoader(getClass().getResource("vue.fxml"));
-        Parent vueRoot = vueLoader.load();
-        VueController vueController = vueLoader.getController();
-
-        Stage vueFenetre = new Stage();
-        vueFenetre.setTitle("Liste des fichiers");
-        vueFenetre.setScene(new Scene(vueRoot));
-        vueFenetre.show();
-        
-        String texte = vueController.getSelectedFileLabel().getText();
-        if (texte != null) {
-            World world = WorldIO.loadWorld(Main.class.getResourceAsStream(texte));
-            Player player = new Player(100,100,20,20, 100);
-            Game game = new Game(world, player);
-        }
+		FileChooser fileChooser = new FileChooser();
+		fileChooser.setTitle("Savec ressource file");
+		File selectedFile = fileChooser.showOpenDialog(null);
+		if(selectedFile != null) {
+			String chemin = selectedFile.getAbsolutePath();
+			InputStream target = new FileInputStream(selectedFile.getAbsolutePath());
+			World world = WorldIO.loadWorld(target);
+			mainController.worldActuel = world;
+			mainController.centralController.postInitialize();
+		}
 	}
 
 	/**

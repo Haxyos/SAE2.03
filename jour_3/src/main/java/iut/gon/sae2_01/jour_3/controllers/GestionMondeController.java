@@ -1,5 +1,7 @@
-package iut.gon.sae2_01.jour_3;
+package iut.gon.sae2_01.jour_3.controllers;
 
+import java.net.URL;
+import java.util.ResourceBundle;
 import java.util.concurrent.CompletableFuture;
 
 import javafx.beans.binding.Bindings;
@@ -7,6 +9,7 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.css.PseudoClass;
 import javafx.css.Style;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -15,7 +18,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 
-public class GestionMondeController {
+public class GestionMondeController implements Initializable{
 	private MainController controller;
 	@FXML public Label labelVictoire;
 	@FXML public Label labelDefaite;
@@ -35,6 +38,8 @@ public class GestionMondeController {
 	@FXML public CheckBox checkBoxIA;
 	@FXML public ProgressBar progressBar;
 	public SimpleIntegerProperty valeur = new SimpleIntegerProperty(0);
+	
+	
 	
 	public void setMainController(MainController c) {
 		controller = c;
@@ -155,6 +160,12 @@ public class GestionMondeController {
 	
 	public long nbMonstre () {
 		return Math.round(sliderMonstre.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
+		
+	}
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		// TODO Auto-generated method stub
 		
 	}
 	
