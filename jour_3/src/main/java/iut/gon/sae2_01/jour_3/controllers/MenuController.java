@@ -18,10 +18,23 @@ import javafx.stage.Stage;
 
 public class MenuController {
 	
-	private boolean loadWorld;
-	
 	@FXML private Button bouttonLoadWorld;
 	@FXML private Button bouttonSaveWorld;
+	
+	private MainController mainController;
+	
+	/**
+	 * Sets the reference to the main controller.
+	 * <p>
+	 * This method allows the sub-controller to access shared properties 
+	 * and methods provided by the {@code MainController}, enabling 
+	 * communication and coordination between different parts of the UI.
+	 *
+	 * @param mainController the main controller instance to link with
+	 */
+	public void setMainController(MainController mainController) {
+	    this.mainController = mainController;
+	}
 	
 	/**
 	 * Initializes the controller after its root element has been completely processed.
@@ -32,8 +45,6 @@ public class MenuController {
 	 */
 	@FXML
 	public void initialize() {
-	    loadWorld = false;
-
 	    bouttonLoadWorld.setOnAction(event -> {
 	        try {
 	            loadWorld();
@@ -60,10 +71,7 @@ public class MenuController {
 	 * @throws IOException if loading the FXML file or resources fails
 	 */
 	public void loadWorld() throws IOException {
-		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
-			return;
-		}
-		setIsLoadingWorld(true);
+		isLoadingWorld(false);
 		
 		FXMLLoader vueLoader = new FXMLLoader(getClass().getResource("vue.fxml"));
         Parent vueRoot = vueLoader.load();
@@ -80,7 +88,6 @@ public class MenuController {
             Player player = new Player(100,100,20,20, 100);
             Game game = new Game(world, player);
         }
-		setIsLoadingWorld(false);
 	}
 
 	/**
@@ -92,9 +99,7 @@ public class MenuController {
 	 * @throws IOException if an error occurs during saving the world
 	 */
 	public void saveWorld() throws IOException {
-		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
-			return;
-		}
+		isLoadingWorld(true);
 		FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Enregistrer le monde");
         fileChooser.getExtensionFilters().add(
@@ -102,11 +107,11 @@ public class MenuController {
         );
         
         fileChooser.setInitialDirectory(new File("src/main/resources/app"));
-        fileChooser.setInitialFileName(droiteMenuController.getNameWorld() + ".json"); 
+        fileChooser.setInitialFileName(mainController.worldActuel.getName() + ".json"); 
         File file = fileChooser.showOpenDialog((Stage) bouttonSaveWorld.getScene().getWindow());
         
         if (file != null) {
-        	WorldIO.saveWorld(MainController.worldActuelProperty(),file);
+        	WorldIO.saveWorld(mainController.worldActuel,file);
         }
     }
 	
@@ -115,17 +120,33 @@ public class MenuController {
 	 * 
 	 * @return true if a world is loading, false otherwise
 	 */
-	public boolean isLoadingWorld() {
-		return loadWorld;
+	public void isLoadingWorld(boolean o) {
+		while (mainController.djikstraEnCours() || mainController.generationEnCours() || o) {
+			desactiverBouton();
+		}
+		activerBouton();
 	}
 	
 	/**
-	 * Sets the loading state of the world.
-	 * 
-	 * @param loadWorld true to indicate the world is loading, false otherwise
+	 * Enables the world load and save buttons.
+	 * <p>
+	 * This method activates the related UI buttons, allowing the user
+	 * to load or save a world.
 	 */
-	private void setIsLoadingWorld(boolean loadWorld) {
-		this.loadWorld = loadWorld;
+	private void activerBouton() {
+		bouttonLoadWorld.setDisable(false);
+		bouttonSaveWorld.setDisable(false);
+	}
+	
+	/**
+	 * Disables the world load and save buttons.
+	 * <p>
+	 * This method deactivates the related UI buttons to prevent
+	 * the user from loading or saving a world during restricted operations.
+	 */
+	private void desactiverBouton() {
+		bouttonLoadWorld.setDisable(true);
+		bouttonSaveWorld.setDisable(true);
 	}
 
 }
