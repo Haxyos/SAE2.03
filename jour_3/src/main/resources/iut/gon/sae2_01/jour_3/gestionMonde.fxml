@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Slider?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
 
-
-<Pane xmlns="http://javafx.com/javafx/21.0.2" xmlns:fx="http://javafx.com/fxml/1" prefHeight="765.0" prefWidth="281.0">
+<Pane fx:id="gestionMonde" fx:controller="iut.gon.sae2_01.jour_3.GestionMondeController" prefHeight="765.0" prefWidth="281.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
          <children>
+      <Slider fx:id="sliderMonstre" layoutX="93.0" layoutY="234.0" prefHeight="15.0" prefWidth="121.0" />
             <Label alignment="CENTER" contentDisplay="CENTER" layoutX="60.0" layoutY="14.0" text="Génération d'un mon aléatoire" />
             <Label layoutX="14.0" layoutY="54.0" text="Nom ">
                <padding>
@@ -48,39 +48,42 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </Label>
-            <CheckBox layoutX="14.0" layoutY="232.0" mnemonicParsing="false" text="Avec génération des noms par IA" />
-            <Slider disable="true" layoutX="90.0" layoutY="177.0">
+            <CheckBox layoutX="15.0" layoutY="263.0" mnemonicParsing="false" text="Avec génération des noms par IA" />
+            <Slider fx:id="sliderAutre" disable="true" layoutX="90.0" layoutY="177.0">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </Slider>
-            <Slider layoutX="90.0" layoutY="123.0">
+            <Slider fx:id="sliderDebut" layoutX="90.0" layoutY="123.0">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </Slider>
-            <Slider layoutX="90.0" layoutY="140.0">
+            <Slider fx:id="sliderVictoire" layoutX="90.0" layoutY="140.0">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </Slider>
-            <Slider layoutX="90.0" layoutY="157.0">
+            <Slider fx:id="sliderDefaite" layoutX="90.0" layoutY="157.0">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </Slider>
-            <Slider layoutX="90.0" layoutY="197.0">
+            <Slider fx:id="sliderCouverture" layoutX="90.0" layoutY="197.0">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </Slider>
-            <TextField layoutX="94.0" layoutY="55.0" prefHeight="25.0" prefWidth="183.0" />
-            <TextField layoutX="94.0" layoutY="88.0" prefHeight="25.0" prefWidth="183.0" />
+            <TextField fx:id="nomMonde" layoutX="94.0" layoutY="55.0" prefHeight="25.0" prefWidth="183.0" text="Nom" />
+            <TextField fx:id="nbPlaces" layoutX="94.0" layoutY="88.0" prefHeight="25.0" prefWidth="183.0" text="10"/>
             <Button layoutX="47.0" layoutY="726.0" mnemonicParsing="false" text="Générer un monde aléatoire" />
-            <Label layoutX="239.0" layoutY="126.0" text="Label" />
-            <Label layoutX="239.0" layoutY="144.0" text="Label" />
-            <Label layoutX="239.0" layoutY="161.0" text="Label" />
-            <Label layoutX="239.0" layoutY="180.0" text="Label" />
-            <Label layoutX="239.0" layoutY="201.0" text="Label" />
+            <Label fx:id="labelDebut" layoutX="239.0" layoutY="126.0" text="Label" />
+            <Label fx:id="labelVictoire" layoutX="239.0" layoutY="144.0" text="Label" />
+            <Label fx:id="labelDefaite" layoutX="239.0" layoutY="161.0" text="Label" />
+            <Label fx:id="labelAutre" layoutX="239.0" layoutY="180.0" text="Label" />
+            <Label fx:id="labelCouverture" layoutX="239.0" layoutY="201.0" text="Label" />
+      <Label layoutX="19.0" layoutY="233.0" prefHeight="18.0" prefWidth="79.0" text="\% de monstres" />
+      <Label fx:id="labelMonstre" layoutX="239.0" layoutY="233.0" text="Label" />
+      <ProgressBar fx:id="progressBar" layoutX="36.0" layoutY="453.0" prefWidth="200.0" progress="0.0" />
          </children>
       </Pane>
