@@ -5,10 +5,10 @@
 
 <BorderPane fx:id="base" fx:controller="iut.gon.sae2_01.jour_3.MainController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <fx:include source="center.fxml" fx:id="center"/>
+      <fx:include source="center.fxml" fx:id="central"/>
    </center>
    <right>
-      <fx:include source="dijkstra.fxml" fx:id="dijkstra"/>
+      <fx:include source="rightPanel.fxml" fx:id="rightPanel"/>
    </right>
    <top>
       <fx:include source="menu.fxml" fx:id="menu"/>
