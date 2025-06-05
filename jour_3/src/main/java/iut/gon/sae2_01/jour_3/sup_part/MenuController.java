@@ -3,6 +3,12 @@ package iut.gon.sae2_01.jour_3.sup_part;
 import java.io.File;
 import java.io.IOException;
 
+import app.Main;
+import app.controller.Game;
+import app.model.entity.Player;
+import app.model.map.World;
+import app.model.parser.WorldIO;
+import iut.gon.sae2_01.jour_3.controllers.MainController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -73,7 +79,7 @@ public class MenuController {
         File file = fileChooser.showOpenDialog((Stage) bouttonSaveWorld.getScene().getWindow());
         
         if (file != null) {
-        	worldIO.saveWorld(MainController.world,file);
+        	WorldIO.saveWorld(MainController.getWorldActuel(),file);
         }
     }
 	
