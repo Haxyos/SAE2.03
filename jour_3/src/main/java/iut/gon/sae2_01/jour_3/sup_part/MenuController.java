@@ -1,0 +1,61 @@
+package iut.gon.sae2_01.jour_3.sup_part;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+public class MenuController {
+	
+	private boolean loadWorld;
+	
+	@FXML private Button bouttonLoadWorld;
+	@FXML private Button bouttonSaveWorld;
+	
+	public void loadWorld() {
+		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
+			return;
+		}
+		setIsLoadingWorld(true);
+		
+		setIsLoadingWorld(false);
+		}
+    }
+	
+	private Stage getStage() {
+        return (Stage) bouttonSaveWorld.getScene().getWindow();
+    }
+
+	public void saveWorld(ActionEvent event) {
+		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
+			return;
+		}
+		FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Enregistrer le monde");
+        fileChooser.getExtensionFilters().add(
+            new FileChooser.ExtensionFilter("Fichiers JSON", "*.json")
+        );
+        
+        fileChooser.setInitialDirectory(new File("src/main/resources/app"));
+        fileChooser.setInitialFileName(droiteMenuController.getNameWorld() + ".json"); 
+        File file = fileChooser.showOpenDialog(getStage());
+        
+        if (file != null) {
+        	worldIO.saveWorld(MainController.world,file);
+        }
+    }
+	
+	public boolean isLoadingWorld() {
+		return loadWorld;
+	}
+	
+	private void setIsLoadingWorld(boolean loadWorld) {
+		this.loadWorld = loadWorld;
+	}
+
+}
