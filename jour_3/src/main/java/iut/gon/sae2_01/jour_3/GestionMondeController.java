@@ -34,6 +34,7 @@ public class GestionMondeController {
 	@FXML public Button buttonGenerate;
 	@FXML public CheckBox checkBoxIA;
 	@FXML public ProgressBar progressBar;
+	public SimpleIntegerProperty valeur = new SimpleIntegerProperty(0);
 	
 	public void setMainController(MainController c) {
 		controller = c;
@@ -52,7 +53,8 @@ public class GestionMondeController {
 			}
 		});
 		
-		sliderAutre.valueProperty().bind(Bindings.subtract(100, Bindings.add(sliderDebut.valueProperty(), Bindings.add(sliderVictoire.valueProperty(), sliderDefaite.valueProperty()))));
+		
+		valeur.bind(Bindings.subtract(100, Bindings.add(sliderDebut.valueProperty(), Bindings.add(sliderVictoire.valueProperty(), sliderDefaite.valueProperty()))));
 		labelDefaite.textProperty().bind(Bindings.concat(sliderDefaite.valueProperty().asString(), "% ", "(", nbDefaite(), ")"));
 		labelVictoire.textProperty().bind(Bindings.concat(sliderVictoire.valueProperty().asString(), "%", "(", nbVictoire(), ")"));
 		labelDebut.textProperty().bind(Bindings.concat(sliderDebut.valueProperty().asString(), "% ", "(", nbDebut(), ")"));
@@ -96,8 +98,9 @@ public class GestionMondeController {
 		
 		
 		
-		sliderAutre.valueProperty().addListener((obervable, ov, nv) -> {
-			if (sliderAutre.getValue() <= 0 ) {
+		valeur.addListener((obervable, ov, nv) -> {
+			sliderAutre.setValue(Math.max(valeur.doubleValue(), 0));
+			if ((nbDefaite() + nbVictoire() + nbDebut()) > Integer.parseInt(nbPlaces.getText())) {
 				labelDebut.setTextFill(Color.RED);
 				labelVictoire.setTextFill(Color.RED);
 				labelDefaite.setTextFill(Color.RED);
@@ -113,6 +116,10 @@ public class GestionMondeController {
 				sliderVictoire.setStyle("-fx-control-inner-background: white");
 				sliderDefaite.setStyle("-fx-control-inner-background: white");
 			}
+		});
+		
+		valeur.addListener((observable , ov, nv) -> {
+			
 		});
 				
 	}
@@ -139,7 +146,7 @@ public class GestionMondeController {
 	}
 	
 	public long nbAutre () {
-		return Integer.parseInt(nbPlaces.getText()) - nbDefaite() - nbVictoire() - nbDebut();
+		return Math.max(Integer.parseInt(nbPlaces.getText()) - nbDefaite() - nbVictoire() - nbDebut(), 0);
 	}
 	
 	public long nbCouverture () {
@@ -152,7 +159,7 @@ public class GestionMondeController {
 	}
 	
 	/*public void genererMonde () {
-		if (Integer.parseInt(nbPlaces.getText()) >2 && (sliderDebut.getValue() + sliderVictoire.getValue() + sliderDefaite.getValue()) <= 100) {
+		if (Integer.parseInt(nbPlaces.getText()) > 2 && (sliderDebut.getValue() + sliderVictoire.getValue() + sliderDefaite.getValue()) <= 100) {
 			progressBar.setProgress(0);
 			progressBar.setDisable(false);
 			CompletableFuture<Place> completableFututre = new CompletableFuture<>();
