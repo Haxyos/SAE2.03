@@ -54,6 +54,12 @@ public class CentralController implements Initializable{
 		}
 		
 	}
+	public HashMap<Place, GraphicPlace> getMapGraphicPlace() {
+		return mapGraphicPlace;
+	}
+	public HashMap<Path, GraphicPath> getMapGraphicPath() {
+		return mapGraphicPath;
+	}
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
 		

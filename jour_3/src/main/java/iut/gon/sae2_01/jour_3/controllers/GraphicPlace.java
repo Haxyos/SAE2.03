@@ -36,19 +36,15 @@ public class GraphicPlace extends Circle{
 		this.fillProperty().set(etat.getValue().getColor());
 		this.strokeWidthProperty().set(1);
 		this.setStroke(Color.BLACK);
-//		if (!controller.getMainController().djikstraEnCours()) {
-			this.label.setText(place.getId()+"");
-//		}
 		
 		this.setOnMousePressed(event -> {
 			if (event.getButton() == MouseButton.PRIMARY) {
 				centreX = event.getX();
 				centreY = event.getY();
 				controller.getMainController().placeSelec.set(place);
-				System.out.print(controller.getMainController().placeSelec);
 				isSelected.set(true);
 //				this.strokeWidthProperty().set(5);
-				this.strokeWidthProperty().bind(Bindings.when(isSelected).then(5.0).otherwise(1.0));
+				this.strokeWidthProperty().bind(Bindings.when(controller.getMainController().placeSelec.isEqualTo(place)).then(5.0).otherwise(1.0));
 				event.consume();
 			}
 		});

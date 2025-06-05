@@ -122,10 +122,6 @@ public class GestionMondeController implements Initializable{
 				sliderDefaite.setStyle("-fx-control-inner-background: white");
 			}
 		});
-		
-		valeur.addListener((observable , ov, nv) -> {
-			
-		});
 				
 	}
 
