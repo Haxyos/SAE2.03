@@ -19,6 +19,21 @@ public class VueController {
 	@FXML private Label selectedFileLabel;
 
 	private final File dossier = new File("src/main/resources/app");
+	
+	private MainController mainController;
+	
+	/**
+	 * Sets the reference to the main controller.
+	 * <p>
+	 * This method allows the sub-controller to access shared properties 
+	 * and methods provided by the {@code MainController}, enabling 
+	 * communication and coordination between different parts of the UI.
+	 *
+	 * @param mainController the main controller instance to link with
+	 */
+	public void setMainController(MainController mainController) {
+	    this.mainController = mainController;
+	}
 
 	/**
 	 * Initializes the controller after the root element has been completely processed.
