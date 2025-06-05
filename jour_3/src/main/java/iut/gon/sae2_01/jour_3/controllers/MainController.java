@@ -33,8 +33,10 @@ public class MainController implements Initializable{
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
+		placeSelec = new Place(1, "Place 1", null, null, null, false, true, false);
 		centralController.setController(this);
 		rightPanelController.setController(this);
+		rightPanelController.postInitialize();
 	}
 
 	public Place getPlaceSelec() {

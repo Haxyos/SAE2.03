@@ -38,16 +38,19 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 	@FXML public TextField monsterHP;
 	@FXML public TextField monsterArmor;
 	@FXML public TextField monsterAttack;
-	
+
 	@FXML public TableView<HashMap<Place, SimpleIntegerProperty>> tableDijkstra;
 
 	public MainController controller;
-	
+
 	public final ObservableList<HashMap<Place, SimpleIntegerProperty>> dijkstraData = FXCollections.observableArrayList();
 	private List<Place> places;
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
+	}
+
+	public void postInitialize() {
 		// Gestion affichage information de la Place
 		ObservableValue<? extends String> obsInt = new SimpleStringProperty(String.valueOf(controller.placeSelec.getId()));
 		obsInt.addListener((obs, oldVal, newVal) -> {
@@ -72,21 +75,25 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 		// Gestion affichage information Monstre si présent dans la Place
 		controller.placeSelec.monsterProperty().addListener((obs, oldVal, newVal) -> {
 			if(newVal != null) {
-				haveMonster.setSelected(false);
-			}
-			else {
 				haveMonster.setSelected(true);
 			}
+			else {
+				haveMonster.setSelected(false);
+			}
 		});
-		// Faire en sorte que la CheckBox soit non editable
-		//haveMonster.
+		haveMonster.setMouseTransparent(true);
+		haveMonster.setFocusTraversable(false);
 
 		monsterName.setPromptText("Nom du Monstre");
 		monsterHP.setPromptText("Nombre maximum d'HP");
 		monsterArmor.setPromptText("10");
 		monsterAttack.setPromptText("10");
+		monsterName.setEditable(false);
+		monsterHP.setEditable(false);
+		monsterArmor.setEditable(false);
+		monsterAttack.setEditable(false);
 
-		haveMonster.disabledProperty().addListener((obs, oldVal, newVal) -> {
+		haveMonster.selectedProperty().addListener((obs, oldVal, newVal) -> {
 			if(newVal != false) {
 				Monster monster = controller.placeSelec.getMonster();
 				monsterName.setText(monster.getName().get());
@@ -101,6 +108,7 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 				monsterAttack.setText(null);
 			}
 		});
+		
 
 
 		// Gestion Enabled ou Disabled des ToggleButton en fonction de l'état de la Place
@@ -128,22 +136,22 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 				start.setSelected(false);
 			}
 		});
-		
+
 		tableDijkstra.setItems(dijkstraData);
-		
+
 	}
-	
+
 	public void updateTableDijkstra() {
 		tableDijkstra.getColumns().clear();
 		for (Place place : places) {
 			TableColumn<HashMap<Place,SimpleIntegerProperty>, String> column = new TableColumn<>(place.getName());
-			
+
 			column.setCellValueFactory(cellData -> {
 				SimpleIntegerProperty distance = cellData.getValue().get(place);
 				String value = (distance == null || distance.get() == Integer.MAX_VALUE) ? "∞" : String.valueOf(distance.get());
 				return new SimpleStringProperty(value);
 			});
-			
+
 			column.setCellFactory(col -> new TableCell<>() {
 				@Override
 				protected void updateItem(String item, boolean empty) {
@@ -158,7 +166,7 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 					}
 				}
 			});
-			
+
 			tableDijkstra.getColumns().add(column);
 		}
 	}
@@ -183,7 +191,7 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 	@Override
 	public void beforeLineFrom(Place place) {
 		HashMap<Place, SimpleIntegerProperty> map = new HashMap<Place, SimpleIntegerProperty>();
-		
+
 		if(!dijkstraData.isEmpty()) {
 			HashMap<Place, SimpleIntegerProperty> prev = dijkstraData.get(dijkstraData.size() - 1);
 			for(Place p : places) {
@@ -196,38 +204,38 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 				map.put(place, new SimpleIntegerProperty(Integer.MAX_VALUE));
 			}
 		}
-		
+
 		dijkstraData.add(map);
 	}
 
 	@Override
 	public void beforeNewDistance(Place from, Place to) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void newDistance(Place from, Place to, int distance) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void afterNewDistance(Place from, Place to) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void afterLineFrom(Place current) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	@Override
 	public void tearDown() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }

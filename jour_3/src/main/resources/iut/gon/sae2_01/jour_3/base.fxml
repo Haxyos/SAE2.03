@@ -4,7 +4,7 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.sae2_01.jour_3.controllers.MainController">
    <center>
-      <fx:include source="center.fxml" fx:id="center"/>
+      <fx:include source="center.fxml" fx:id="central"/>
    </center>
    <right>
       <fx:include source="rightPanel.fxml" fx:id="rightPanel"/>
