@@ -22,7 +22,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.paint.Color;
 
 public class GestionMondeController implements Initializable{
+	/**
+	 * Main controller reference for interaction with the overall application.
+	 */
 	private MainController controller;
+	
 	@FXML public Label labelVictoire;
 	@FXML public Label labelDefaite;
 	@FXML public Label labelAutre;
@@ -40,10 +44,18 @@ public class GestionMondeController implements Initializable{
 	@FXML public Button buttonGenerate;
 	@FXML public CheckBox checkBoxIA;
 	@FXML public ProgressBar progressBar;
+	
+	/**
+	 * Property to track remaining percentage value (100 - sum of certain sliders).
+	 */
 	public SimpleIntegerProperty valeur = new SimpleIntegerProperty(0);
 	
 	
-	
+	/**
+	 * Sets the main controller and initializes listeners and bindings for UI components.
+	 * 
+	 * @param c The main controller instance.
+	 */
 	public void setMainController(MainController c) {
 		controller = c;
 		sliderAutre.setDisable(true);
@@ -105,7 +117,6 @@ public class GestionMondeController implements Initializable{
 		});
 		
 		
-		
 		valeur.addListener((obervable, ov, nv) -> {
 			sliderAutre.setValue(Math.max(valeur.doubleValue(), 0));
 			if ((nbDefaite() + nbVictoire() + nbDebut()) > Integer.parseInt(nbPlaces.getText())) {
@@ -128,6 +139,11 @@ public class GestionMondeController implements Initializable{
 				
 	}
 
+	/**
+	 * Calculates the sum of integers from 0 up to the number of places.
+	 * 
+	 * @return the calculated sum
+	 */
 	public int calculChemin() {
 		int val = 0;
 		for (int i = 0 ; i<=Integer.parseInt(nbPlaces.getText()) ; i++) {
@@ -136,38 +152,73 @@ public class GestionMondeController implements Initializable{
 		return val;
 	}
 	
-		
+	/**
+	 * Computes the number of defeat places based on the defeat slider and total places.
+	 * 
+	 * @return number of defeat places
+	 */
 	public long nbDefaite () {
 		return Math.round(sliderDefaite.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
 	}
 	
+	/**
+	 * Computes the number of start places based on the debut slider and total places.
+	 * 
+	 * @return number of start places
+	 */
 	public long nbDebut () {
 		return Math.round(sliderDebut.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
 	}
 	
+	/**
+	 * Computes the number of victory places based on the victory slider and total places.
+	 * 
+	 * @return number of victory places
+	 */
 	public long nbVictoire () {
 		return Math.round(sliderVictoire.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
 	}
 	
+	/**
+	 * Computes the remaining places not allocated to defeat, victory or start.
+	 * 
+	 * @return number of other places
+	 */
 	public long nbAutre () {
 		return Math.max(Integer.parseInt(nbPlaces.getText()) - nbDefaite() - nbVictoire() - nbDebut(), 0);
 	}
 	
+	/**
+	 * Calculates coverage amount based on coverage slider and the path calculation.
+	 * 
+	 * @return number of coverage places
+	 */
 	public long nbCouverture () {
 		return Math.round(sliderCouverture.valueProperty().get()) * calculChemin() /100; 
 	}
 	
+	/**
+	 * Computes the number of monster places based on the monster slider and total places.
+	 * 
+	 * @return number of monster places
+	 */
 	public long nbMonstre () {
 		return Math.round(sliderMonstre.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
-		
 	}
 
 	@Override
+	/**
+	 * JavaFX initialization method, currently unused.
+	 */
 	public void initialize(URL location, ResourceBundle resources) {
 		// TODO Auto-generated method stub
 		
 	}
 	
+	/**
+	 * Generates the world based on user input sliders and text fields.
+	 * It validates inputs and triggers world generation asynchronously.
+	 */
 	public void genererMonde () {
 		System.out.println(sliderDebut.getValue());
 		if (Integer.parseInt(nbPlaces.getText()) > 2 && (sliderDebut.getValue() + sliderVictoire.getValue() + sliderDefaite.getValue()) <= 100) {
@@ -190,6 +241,4 @@ public class GestionMondeController implements Initializable{
 		}
 		controller.centralController.postInitialize();
 	}
-	
-
 }

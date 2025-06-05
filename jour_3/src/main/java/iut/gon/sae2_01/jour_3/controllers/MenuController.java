@@ -26,7 +26,6 @@ public class MenuController {
 	
 	/**
 	 * Sets the reference to the main controller.
-	 * <p>
 	 * This method allows the sub-controller to access shared properties 
 	 * and methods provided by the {@code MainController}, enabling 
 	 * communication and coordination between different parts of the UI.
