@@ -1,8 +1,13 @@
 package iut.gon.sae2_01.jour_3;
 
+import java.util.concurrent.CompletableFuture;
+
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 
@@ -13,16 +18,23 @@ public class GestionMondeController {
 	@FXML public Label labelAutre;
 	@FXML public Label labelDebut;
 	@FXML public Label labelCouverture;
+	@FXML public Label labelMonstre;
 	@FXML public Slider sliderDebut;
 	@FXML public Slider sliderVictoire;
 	@FXML public Slider sliderDefaite;
 	@FXML public Slider sliderCouverture;
 	@FXML public Slider sliderAutre;
+	@FXML public Slider sliderMonstre;
 	@FXML public TextField nomMonde;
 	@FXML public TextField nbPlaces;
+	@FXML public Button buttonGenerate;
+	@FXML public CheckBox checkBoxIA;
+	@FXML public ProgressBar progressBar;
 	
 	public void setMainController(Controller c) {
 		controller = c;
+		sliderAutre.setDisable(true);
+		progressBar.setDisable(true);
 		nbPlaces.textProperty().addListener((observable, ov, nv) -> {
 			boolean estNombre;
 			try {
@@ -35,13 +47,15 @@ public class GestionMondeController {
 				nbPlaces.setText(ov);
 			}
 		});
-		sliderAutre.setDisable(true);
+		
 		sliderAutre.valueProperty().bind(Bindings.subtract(100, Bindings.add(sliderDebut.valueProperty(), Bindings.add(sliderVictoire.valueProperty(), sliderDefaite.valueProperty()))));
-		labelDefaite.textProperty().bind(Bindings.concat(sliderDefaite.valueProperty().asString(), "%", "(", nbDefaite(), ")"));
+		labelDefaite.textProperty().bind(Bindings.concat(sliderDefaite.valueProperty().asString(), "% ", "(", nbDefaite(), ")"));
 		labelVictoire.textProperty().bind(Bindings.concat(sliderVictoire.valueProperty().asString(), "%", "(", nbVictoire(), ")"));
-		labelDebut.textProperty().bind(Bindings.concat(sliderDebut.valueProperty().asString(), "%", "(", nbDebut(), ")"));
-		labelAutre.textProperty().bind(Bindings.concat(sliderAutre.valueProperty().asString(), "%", "(", nbAutre(), ")"));
-		labelCouverture.textProperty().bind(Bindings.concat(sliderCouverture.valueProperty().asString(), "%", "(", nbCouverture(), ")"));
+		labelDebut.textProperty().bind(Bindings.concat(sliderDebut.valueProperty().asString(), "% ", "(", nbDebut(), ")"));
+		labelAutre.textProperty().bind(Bindings.concat(sliderAutre.valueProperty().asString(), "% ", "(", nbAutre(), ")"));
+		labelCouverture.textProperty().bind(Bindings.concat(sliderCouverture.valueProperty().asString(), "% ", "(", nbCouverture(), ")"));
+		labelMonstre.textProperty().bind(Bindings.concat(sliderMonstre.valueProperty().asString(), "% ", "(", nbMonstre(), ")"));
+		
 		
 		//sliderDebut.backgroundProperty().bind(Bindings.when(Bindings.greaterThan(Bindings.add(sliderDebut.valueProperty(), Bindings.add(sliderVictoire.valueProperty(), sliderDefaite.valueProperty())), 100)), sliderDebut.setBackground(null));
 		
@@ -53,7 +67,7 @@ public class GestionMondeController {
 			val += i;
 		}
 		return val;
-	}int val = 
+	}
 	
 	public double totalSliders () {
 		return sliderDebut.getValue() + sliderVictoire.getValue() + sliderDefaite.getValue();
@@ -77,6 +91,31 @@ public class GestionMondeController {
 	
 	public long nbCouverture () {
 		return Math.round(sliderCouverture.getValue()) * Integer.parseInt(nbPlaces.getText()) ; 
+	}
+	
+	public long nbMonstre () {
+		
+		return Math.round(sliderMonstre.getValue()) * Integer.parseInt(nbPlaces.getText()) ; 
+		
+	}
+	
+	public void genererMonde () {
+		progressBar.setProgress(0);
+		progressBar.setDisable(false);
+		CompletableFuture<Place> completableFututre = new CompletableFuture<>();
+		WorldGenerator.builder()
+		.name(nomMonde.getText())
+		.nbPlace(Integer.parseInt(nbPlaces.getText())
+		.percentageEndPoint(sliderVictoire.getValue())
+		.percentageStartPoint(sliderDebut.getValue())
+		.percentageDefeatPoint(sliderDefaite.getValue())
+		.withAIGeneration(checkBoxIA.isPressed())
+		.build()
+		.generate ( (place) -> {
+			if (checkBoxIA.ispressed()) {
+				progressBar.setProgress(progressBar.getProgress() + 1 / Integer.parseInt(nbPlaces.getText()));
+			}
+		})
 	}
 
 }
