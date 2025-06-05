@@ -4,6 +4,8 @@ import java.util.concurrent.CompletableFuture;
 
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.css.PseudoClass;
+import javafx.css.Style;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -50,7 +52,6 @@ public class GestionMondeController {
 			}
 		});
 		
-		
 		sliderAutre.valueProperty().bind(Bindings.subtract(100, Bindings.add(sliderDebut.valueProperty(), Bindings.add(sliderVictoire.valueProperty(), sliderDefaite.valueProperty()))));
 		labelDefaite.textProperty().bind(Bindings.concat(sliderDefaite.valueProperty().asString(), "% ", "(", nbDefaite(), ")"));
 		labelVictoire.textProperty().bind(Bindings.concat(sliderVictoire.valueProperty().asString(), "%", "(", nbVictoire(), ")"));
@@ -59,66 +60,98 @@ public class GestionMondeController {
 		labelCouverture.textProperty().bind(Bindings.concat(sliderCouverture.valueProperty().asString(), "% ", "(", nbCouverture(), ")"));
 		labelMonstre.textProperty().bind(Bindings.concat(sliderMonstre.valueProperty().asString(), "% ", "(", nbMonstre(), ")"));
 		
-		labelAutre.textProperty().addListener((obervable, ov, nv) -> {
-			if (Integer.parseInt(String.valueOf(nv)) <= 0 ) {
+		
+		sliderVictoire.valueProperty().addListener((observable, ov, nv) -> {
+			labelVictoire.textProperty().bind(Bindings.concat(sliderVictoire.valueProperty().asString(), "%", "(", nbVictoire(), ")"));
+			labelAutre.textProperty().bind(Bindings.concat(sliderAutre.valueProperty().asString(), "% ", "(", nbAutre(), ")"));
+			
+		});
+		
+		sliderDebut.valueProperty().addListener((observable, ov, nv) -> {
+			labelDebut.textProperty().bind(Bindings.concat(sliderDebut.valueProperty().asString(), "% ", "(", nbDebut(), ")"));
+			labelAutre.textProperty().bind(Bindings.concat(sliderAutre.valueProperty().asString(), "% ", "(", nbAutre(), ")"));
+		});
+		
+		sliderDefaite.valueProperty().addListener((observable, ov, nv)->{
+			labelDefaite.textProperty().bind(Bindings.concat(sliderDefaite.valueProperty().asString(), "% ", "(", nbDefaite(), ")"));
+			labelAutre.textProperty().bind(Bindings.concat(sliderAutre.valueProperty().asString(), "% ", "(", nbAutre(), ")"));
+		});
+		
+		sliderCouverture.valueProperty().addListener((observable, ov, nv) -> {
+			labelCouverture.textProperty().bind(Bindings.concat(sliderCouverture.valueProperty().asString(), "% ", "(", nbCouverture(), ")"));
+		});
+		
+		sliderMonstre.valueProperty().addListener((observable, ov, nv) -> {
+			labelMonstre.textProperty().bind(Bindings.concat(sliderMonstre.valueProperty().asString(), "% ", "(", nbMonstre(), ")"));
+		});
+		
+		nbPlaces.textProperty().addListener((observable, ov, nv) -> {
+			labelMonstre.textProperty().bind(Bindings.concat(sliderMonstre.valueProperty().asString(), "% ", "(", nbMonstre(), ")"));
+			labelCouverture.textProperty().bind(Bindings.concat(sliderCouverture.valueProperty().asString(), "% ", "(", nbCouverture(), ")"));
+			labelDefaite.textProperty().bind(Bindings.concat(sliderDefaite.valueProperty().asString(), "% ", "(", nbDefaite(), ")"));
+			labelAutre.textProperty().bind(Bindings.concat(sliderAutre.valueProperty().asString(), "% ", "(", nbAutre(), ")"));
+			labelDebut.textProperty().bind(Bindings.concat(sliderDebut.valueProperty().asString(), "% ", "(", nbDebut(), ")"));
+			labelVictoire.textProperty().bind(Bindings.concat(sliderVictoire.valueProperty().asString(), "%", "(", nbVictoire(), ")"));
+		});
+		
+		
+		
+		sliderAutre.valueProperty().addListener((obervable, ov, nv) -> {
+			if (sliderAutre.getValue() <= 0 ) {
 				labelDebut.setTextFill(Color.RED);
 				labelVictoire.setTextFill(Color.RED);
 				labelDefaite.setTextFill(Color.RED);
+				sliderDebut.setStyle("-fx-control-inner-background: red");
+				sliderVictoire.setStyle("-fx-control-inner-background: red");
+				sliderDefaite.setStyle("-fx-control-inner-background: red");
 			}
 			else {
-				labelDebut.setTextFill(Color.WHITE);
-				labelVictoire.setTextFill(Color.WHITE);
-				labelDefaite.setTextFill(Color.WHITE);
+				labelDebut.setTextFill(Color.BLACK);
+				labelVictoire.setTextFill(Color.BLACK);
+				labelDefaite.setTextFill(Color.BLACK);
+				sliderDebut.setStyle("-fx-control-inner-background: white");
+				sliderVictoire.setStyle("-fx-control-inner-background: white");
+				sliderDefaite.setStyle("-fx-control-inner-background: white");
 			}
 		});
-		
-		//sliderDebut.backgroundProperty().bind(Bindings.when(Bindings.greaterThan(Bindings.add(sliderDebut.valueProperty(), Bindings.add(sliderVictoire.valueProperty(), sliderDefaite.valueProperty())), 100)), sliderDebut.setBackground(null));
-		
-	}
-	
-	private void changeCouleur() {
-		labelVictoire.setBackground(null);
+				
 	}
 
 	public int calculChemin() {
 		int val = 0;
-		for (int i = 0 ; i<Integer.parseInt(nbPlaces.getText()) ; i++) {
+		for (int i = 0 ; i<=Integer.parseInt(nbPlaces.getText()) ; i++) {
 			val += i;
 		}
 		return val;
 	}
 	
-	public double totalSliders () {
-		return sliderDebut.getValue() + sliderVictoire.getValue() + sliderDefaite.getValue();
-	}
-	
+		
 	public long nbDefaite () {
-		return Math.round(sliderDefaite.getValue()) * Integer.parseInt(nbPlaces.getText()) ; 
+		return Math.round(sliderDefaite.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
 	}
 	
 	public long nbDebut () {
-		return Math.round(sliderDebut.getValue()) * Integer.parseInt(nbPlaces.getText()) ; 
+		return Math.round(sliderDebut.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
 	}
 	
 	public long nbVictoire () {
-		return Math.round(sliderVictoire.getValue()) * Integer.parseInt(nbPlaces.getText()) ; 
+		return Math.round(sliderVictoire.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
 	}
 	
 	public long nbAutre () {
-		return Integer.parseInt(nbPlaces.getText()) - nbAutre() - nbVictoire() - nbDebut();
+		return Integer.parseInt(nbPlaces.getText()) - nbDefaite() - nbVictoire() - nbDebut();
 	}
 	
 	public long nbCouverture () {
-		return Math.round(sliderCouverture.getValue()) * Integer.parseInt(nbPlaces.getText()) ; 
+		return Math.round(sliderCouverture.valueProperty().get()) * calculChemin() /100; 
 	}
 	
 	public long nbMonstre () {
-		
-		return Math.round(sliderMonstre.getValue()) * Integer.parseInt(nbPlaces.getText()) ; 
+		return Math.round(sliderMonstre.getValue()) * Integer.parseInt(nbPlaces.getText()) /100; 
 		
 	}
 	
-	public void genererMonde () {
+	/*public void genererMonde () {
 		if (Integer.parseInt(nbPlaces.getText()) >2 && (sliderDebut.getValue() + sliderVictoire.getValue() + sliderDefaite.getValue()) <= 100) {
 			progressBar.setProgress(0);
 			progressBar.setDisable(false);
@@ -137,7 +170,7 @@ public class GestionMondeController {
 				}
 			});
 		}
-	}
+	}*/
 	
 
 }
