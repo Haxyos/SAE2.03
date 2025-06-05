@@ -51,4 +51,8 @@ public class Monster extends Entity {
                 "        \"Attack\": %d\n" +
                 "      }").formatted(name.get(), maximumHP.get(), armor.get(), attack.get());
     }
+    
+    public SimpleStringProperty getName() {
+    	return this.name;
+    }
 }
