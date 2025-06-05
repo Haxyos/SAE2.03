@@ -48,7 +48,7 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="10.0" />
                </padding>
             </Label>
-            <CheckBox layoutX="15.0" layoutY="263.0" mnemonicParsing="false" text="Avec génération des noms par IA" />
+            <CheckBox fx:id="checkBoxIA" layoutX="15.0" layoutY="263.0" mnemonicParsing="false" text="Avec génération des noms par IA" />
             <Slider fx:id="sliderAutre" disable="true" layoutX="90.0" layoutY="177.0">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="10.0" />
@@ -76,7 +76,7 @@
             </Slider>
             <TextField fx:id="nomMonde" layoutX="94.0" layoutY="55.0" prefHeight="25.0" prefWidth="183.0" text="Nom" />
             <TextField fx:id="nbPlaces" layoutX="94.0" layoutY="88.0" prefHeight="25.0" prefWidth="183.0" text="10" />
-            <Button layoutX="47.0" layoutY="726.0" mnemonicParsing="false" text="Générer un monde aléatoire" />
+            <Button onAction="#genererMonde" layoutX="47.0" layoutY="726.0" mnemonicParsing="false" text="Générer un monde aléatoire" />
             <Label fx:id="labelDebut" layoutX="239.0" layoutY="126.0" text="Label" />
             <Label fx:id="labelVictoire" layoutX="239.0" layoutY="144.0" text="Label">
          <padding>

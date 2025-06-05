@@ -31,6 +31,7 @@ public class CentralController implements Initializable{
 	
 
 	public void postInitialize() {
+		centre.getChildren().clear();
 		this.mapGraphicPlace = new HashMap<Place, GraphicPlace>();
 		this.mapGraphicPath = new HashMap<Path, GraphicPath>();
 		for (int i = 0; i < controller.worldActuel.getPlaces().size(); i++) {

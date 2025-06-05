@@ -4,6 +4,9 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.concurrent.CompletableFuture;
 
+import app.ai.world.WorldGenerator;
+import app.model.map.Place;
+import app.model.map.World;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.css.PseudoClass;
@@ -165,26 +168,28 @@ public class GestionMondeController implements Initializable{
 		
 	}
 	
-	/*public void genererMonde () {
+	public void genererMonde () {
+		System.out.println(sliderDebut.getValue());
 		if (Integer.parseInt(nbPlaces.getText()) > 2 && (sliderDebut.getValue() + sliderVictoire.getValue() + sliderDefaite.getValue()) <= 100) {
 			progressBar.setProgress(0);
 			progressBar.setDisable(false);
 			CompletableFuture<Place> completableFututre = new CompletableFuture<>();
-			WorldGenerator.builder()
+			controller.worldActuel = WorldGenerator.builder()
 			.name(nomMonde.getText())
 			.nbPlace(Integer.parseInt(nbPlaces.getText()))
-			.percentageEndPoint(sliderVictoire.getValue())
-			.percentageStartPoint(sliderDebut.getValue())
-			.percentageDefeatPoint(sliderDefaite.getValue())
-			.withAIGeneration(checkBoxIA.isPressed())
+			.percentageEndPoint(sliderDebut.getValue()/100)
+			.percentageStartPoint(sliderVictoire.getValue()/100)
+			.percentageDefeatPoint(sliderDefaite.getValue()/100)
+			.withAIGeneration(checkBoxIA.isSelected())
 			.build()
 			.generate ( (place) -> {
-				if (checkBoxIA.ispressed()) {
+				if (checkBoxIA.isSelected()) {
 					progressBar.setProgress(progressBar.getProgress() + 1 / Integer.parseInt(nbPlaces.getText()));
 				}
 			});
 		}
-	}*/
+		controller.centralController.postInitialize();
+	}
 	
 
 }
