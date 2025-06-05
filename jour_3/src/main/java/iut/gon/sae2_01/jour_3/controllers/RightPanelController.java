@@ -52,107 +52,87 @@ public class RightPanelController implements Initializable, DijkstraEventListene
 
 	public void postInitialize() {
 		// Gestion affichage information de la Place
-		ObservableValue<? extends String> obsInt = new SimpleStringProperty(String.valueOf(controller.placeSelec.get().getId()));
-		obsInt.addListener((obs, oldVal, newVal) -> {
-			id.setText(newVal);
-		});
-		
 		id.setEditable(false);
+		namePlace.setEditable(true);
+		descPlace.setEditable(true);
+		start.setMouseTransparent(true);
+		end.setMouseTransparent(true);
+		defeat.setMouseTransparent(true);
+		
 		
 		controller.placeSelec.addListener((obs, oldVal, newVal) -> {
-			System.out.print(true);
+			id.setText(String.valueOf(newVal.getId()));
 			namePlace.setText(newVal.getName());
-			System.out.print(true);
+			descPlace.setText(newVal.getDescription());
+			start.setSelected(newVal.isStart());
+			end.setSelected(newVal.isEnd());
+			defeat.setSelected(newVal.isDefeat());
+			changeValueMonster(newVal);
 		});
 		
-		namePlace.textProperty().addListener((obs, oldVal, newVal) -> {
-			System.out.print(true);
-			namePlace.setText(newVal);
-			System.out.print(true);
-		});
-		controller.placeSelec.get().nameProperty().addListener((obs, oldVal, newVal) -> {
-			System.out.print(true);
-			namePlace.setText(newVal);
-		});
-		namePlace.setEditable(true);
 		namePlace.textProperty().addListener((obs, oldVal, newVal) -> {
 			controller.placeSelec.get().setName(newVal);
 		});
-		controller.placeSelec.get().descriptionProperty().addListener((obs, oldVal, newVal) -> {
-			descPlace.setText(newVal);
-		});
-		descPlace.setEditable(true);
 		descPlace.textProperty().addListener((obs, oldVal, newVal) -> {
 			controller.placeSelec.get().setDescription(newVal);
 		});
 
-		// Gestion affichage information Monstre si présent dans la Place
-		controller.placeSelec.get().monsterProperty().addListener((obs, oldVal, newVal) -> {
-			if(newVal != null) {
-				haveMonster.setSelected(true);
-			}
-			else {
-				haveMonster.setSelected(false);
-			}
-		});
-		haveMonster.setMouseTransparent(true);
-		haveMonster.setFocusTraversable(false);
 
 		monsterName.setPromptText("Nom du Monstre");
 		monsterHP.setPromptText("Nombre maximum d'HP");
 		monsterArmor.setPromptText("10");
 		monsterAttack.setPromptText("10");
 		monsterName.setEditable(false);
+		monsterName.setDisable(false);
+		monsterName.setMouseTransparent(true);
 		monsterHP.setEditable(false);
+		monsterHP.setDisable(false);
+		monsterHP.setMouseTransparent(true);
 		monsterArmor.setEditable(false);
+		monsterArmor.setDisable(false);
+		monsterArmor.setMouseTransparent(true);
 		monsterAttack.setEditable(false);
-
+		monsterAttack.setDisable(false);
+		monsterAttack.setMouseTransparent(true);
+		
+		
 		haveMonster.selectedProperty().addListener((obs, oldVal, newVal) -> {
-			if(newVal != false) {
-				Monster monster = controller.placeSelec.get().getMonster();
-				monsterName.setText(monster.getName().get());
-				monsterHP.setText(String.valueOf(monster.getCurrentHP()));
-				monsterArmor.setText(String.valueOf(monster.getArmor()));
-				monsterAttack.setText(String.valueOf(monster.getAttack()));
+			if(newVal == true) {
+				if(controller.placeSelec != null) {
+					controller.placeSelec.get().setMonster(new Monster());
+					changeValueMonster(controller.placeSelec.get());
+				}
 			}
 			else {
-				monsterName.setText(null);
-				monsterHP.setText(null);
-				monsterArmor.setText(null);
-				monsterAttack.setText(null);
+				if(controller.placeSelec != null) {
+					controller.placeSelec.get().setMonster(null);
+					changeValueMonster(controller.placeSelec.get());
+				}
 			}
 		});
 		
 
 
 		// Gestion Enabled ou Disabled des ToggleButton en fonction de l'état de la Place
-		controller.placeSelec.get().isDefeatProperty().addListener((obs, oldVal, newVal) -> {
-			if(newVal == true) {
-				defeat.setSelected(true);
-			}
-			else {
-				defeat.setSelected(false);
-			}
-		});
-		controller.placeSelec.get().isEndProperty().addListener((obs, oldVal, newVal) -> {
-			if(newVal == true) {
-				end.setSelected(true);
-			}
-			else {
-				end.setSelected(false);
-			}
-		});
-		controller.placeSelec.get().isStartProperty().addListener((obs, oldVal, newVal) -> {
-			if(newVal == true) {
-				start.setSelected(true);
-			}
-			else {
-				start.setSelected(false);
-			}
-		});
-
 		tableDijkstra.setItems(dijkstraData);
 
+	}
+	
+	public void changeValueMonster(Place newVal) {
+		if(newVal.getMonster() != null) {
+			haveMonster.setSelected(true);
+			monsterName.setText(newVal.getMonster().getName().get());
+			monsterHP.setText(String.valueOf(newVal.getMonster().getCurrentHP()));
+			monsterArmor.setText(String.valueOf(newVal.getMonster().getArmor()));
+			monsterAttack.setText(String.valueOf(newVal.getMonster().getAttack()));
+		}
+		else {
+			haveMonster.setSelected(false);
+			monsterName.setText(null);
+			monsterHP.setText(null);
+			monsterArmor.setText(null);
+			monsterAttack.setText(null);
+		}
 	}
 
 	public void updateTableDijkstra() {
