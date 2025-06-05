@@ -1,10 +1,8 @@
 package iut.gon.sae2_01.jour_3.sup_part;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -20,7 +18,15 @@ public class MenuController {
 	@FXML private Button bouttonLoadWorld;
 	@FXML private Button bouttonSaveWorld;
 	
-	public void loadWorld() {
+	/**
+	 * Loads a world by opening a new window displaying a list of files.
+	 * If Dijkstra is active or a world is already loading, the method returns immediately.
+	 * It sets the loading state, opens the file selection window,
+	 * then attempts to load the selected world, player and game.
+	 * 
+	 * @throws IOException if loading the FXML file or resources fails
+	 */
+	public void loadWorld() throws IOException {
 		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
 			return;
 		}
@@ -37,14 +43,22 @@ public class MenuController {
         
         String texte = vueController.getSelectedFileLabel().getText();
         if (texte != null) {
-            World world = WorldIO.loadWorld(Main.class.getResourceAsStream(text));
+            World world = WorldIO.loadWorld(Main.class.getResourceAsStream(texte));
             Player player = new Player(100,100,20,20, 100);
             Game game = new Game(world, player);
         }
 		setIsLoadingWorld(false);
 	}
 
-	public void saveWorld() {
+	/**
+	 * Saves the current world to a JSON file selected by the user via a FileChooser dialog.
+	 * The dialog is preconfigured to save JSON files under the 'app' resource folder,
+	 * with a default filename based on the current world name.
+	 * If Dijkstra is active or a world is currently loading, the method returns immediately.
+	 * 
+	 * @throws IOException if an error occurs during saving the world
+	 */
+	public void saveWorld() throws IOException {
 		if (gaucheMenuController.isDijkstraActive() && isLoadingWorld()) {
 			return;
 		}
@@ -63,10 +77,20 @@ public class MenuController {
         }
     }
 	
+	/**
+	 * Checks if a world is currently being loaded.
+	 * 
+	 * @return true if a world is loading, false otherwise
+	 */
 	public boolean isLoadingWorld() {
 		return loadWorld;
 	}
 	
+	/**
+	 * Sets the loading state of the world.
+	 * 
+	 * @param loadWorld true to indicate the world is loading, false otherwise
+	 */
 	private void setIsLoadingWorld(boolean loadWorld) {
 		this.loadWorld = loadWorld;
 	}
