@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Button?>
+
+
+<Pane prefHeight="765.0" prefWidth="281.0">
+         <children>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="60.0" layoutY="14.0" text="Génération d'un mon aléatoire" />
+            <Label layoutX="14.0" layoutY="54.0" text="Nom ">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Label>
+            <Label layoutX="12.0" layoutY="87.0" text="Nb de places">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Label>
+            <Label layoutX="15.0" layoutY="121.0" text="\% de début">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Label>
+            <Label layoutX="15.0" layoutY="138.0" text="\% de victoire">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Label>
+            <Label layoutX="15.0" layoutY="155.0" text="\% de défaite">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Label>
+            <Label layoutX="15.0" layoutY="175.0" text="\% autre">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Label>
+            <Label layoutX="14.0" layoutY="195.0" text="\% couverture">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Label>
+            <CheckBox layoutX="14.0" layoutY="232.0" mnemonicParsing="false" text="Avec génération des noms par IA" />
+            <Slider disable="true" layoutX="90.0" layoutY="177.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Slider>
+            <Slider layoutX="90.0" layoutY="123.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Slider>
+            <Slider layoutX="90.0" layoutY="140.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Slider>
+            <Slider layoutX="90.0" layoutY="157.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Slider>
+            <Slider layoutX="90.0" layoutY="197.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </Slider>
+            <TextField layoutX="94.0" layoutY="55.0" prefHeight="25.0" prefWidth="183.0" />
+            <TextField layoutX="94.0" layoutY="88.0" prefHeight="25.0" prefWidth="183.0" />
+            <Button layoutX="47.0" layoutY="726.0" mnemonicParsing="false" text="Générer un monde aléatoire" />
+            <Label layoutX="239.0" layoutY="126.0" text="Label" />
+            <Label layoutX="239.0" layoutY="144.0" text="Label" />
+            <Label layoutX="239.0" layoutY="161.0" text="Label" />
+            <Label layoutX="239.0" layoutY="180.0" text="Label" />
+            <Label layoutX="239.0" layoutY="201.0" text="Label" />
+         </children>
+      </Pane>
