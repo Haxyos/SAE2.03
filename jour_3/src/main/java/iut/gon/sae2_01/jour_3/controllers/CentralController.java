@@ -11,13 +11,12 @@ public class CentralController implements Initializable{
 
 	@FXML
 	public Pane centre;
+
 	private MainController controller;
 	
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		
-		
 	}
 	
 	public void setController(MainController controller) {
